@@ -20,6 +20,24 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "quantum.h"
 
+enum layers {
+    L_BSE,  // base (0)
+    L_NAV,  // navigation (1)
+    L_MSE,  // mouse (2)
+    L_MDA,  // media (3)
+    L_NUM,  // number (4)
+    L_SYM,  // symbol (5)
+    L_KBL,  // keyball (6)
+};
+
+enum my_tapdance {
+    V_ESC,
+};
+
+tap_dance_action_t tap_dance_actions[] = {
+    [V_ESC] = ACTION_TAP_DANCE_DOUBLE(KC_V, KC_ESC),
+};
+
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // keymap for default
