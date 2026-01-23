@@ -206,13 +206,13 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 1. [x] rules.mk の更新 (TAP_DANCE, AUTO_SHIFT 有効化)
 2. [x] config.h の更新 (TAPPING_TERM, QUICK_TAP_TERM, Auto Shift 設定)
 3. [x] keymap.c: レイヤー enum とタップダンス定義の追加
-4. [ ] keymap.c: L_BSE (ベースレイヤー) の実装
-5. [ ] keymap.c: L_NAV (ナビゲーション) の実装
-6. [ ] keymap.c: L_MSE (マウス) の実装
-7. [ ] keymap.c: L_MDA (メディア) の実装
-8. [ ] keymap.c: L_NUM (テンキー) の実装
-9. [ ] keymap.c: L_SYM (記号) の実装
-10. [ ] keymap.c: L_KBL (keyball固有) の実装
+4. [x] keymap.c: L_BSE (ベースレイヤー) の実装
+5. [x] keymap.c: L_NAV (ナビゲーション) の実装
+6. [x] keymap.c: L_MSE (マウス) の実装
+7. [x] keymap.c: L_MDA (メディア) の実装
+8. [x] keymap.c: L_NUM (テンキー) の実装
+9. [x] keymap.c: L_SYM (記号) の実装
+10. ~~[ ] keymap.c: L_KBL (keyball固有) の実装~~
 11. [ ] keymap.c: layer_state_set_user の更新
 12. [ ] config.h: AUTO_MOUSE_DEFAULT_LAYER の設定
 13. [ ] ビルド確認 (make compile)
