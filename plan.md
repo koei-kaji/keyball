@@ -204,7 +204,7 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 ## 実装順序
 
 1. [x] rules.mk の更新 (TAP_DANCE, AUTO_SHIFT 有効化)
-2. [ ] config.h の更新 (TAPPING_TERM, QUICK_TAP_TERM, Auto Shift 設定)
+2. [x] config.h の更新 (TAPPING_TERM, QUICK_TAP_TERM, Auto Shift 設定)
 3. [ ] keymap.c: レイヤー enum とタップダンス定義の追加
 4. [ ] keymap.c: L_BSE (ベースレイヤー) の実装
 5. [ ] keymap.c: L_NAV (ナビゲーション) の実装
