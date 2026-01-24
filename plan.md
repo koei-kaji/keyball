@@ -213,10 +213,10 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 8. [x] keymap.c: L_NUM (テンキー) の実装
 9. [x] keymap.c: L_SYM (記号) の実装
 10. ~~[ ] keymap.c: L_KBL (keyball固有) の実装~~
-11. [ ] keymap.c: layer_state_set_user の更新
-12. [ ] config.h: AUTO_MOUSE_DEFAULT_LAYER の設定
-13. [ ] ビルド確認 (make compile)
-14. [ ] 実機テスト
+11. [x] keymap.c: layer_state_set_user の更新
+12. [x] config.h: AUTO_MOUSE_DEFAULT_LAYER の設定
+13. [x] ビルド確認 (make compile)
+14. [x] 実機テスト
 
 ---
 
