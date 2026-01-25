@@ -65,11 +65,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [L_MSE] = LAYOUT_right_ball(
   //,---------------------------------------------------------------------------------|                                         |---------------------------------------------------------------------------------------|
-     QK_BOOT      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN4       , XXXXXXX       , KC_WH_D         , KC_WH_U         ,
+     QK_BOOT      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , XXXXXXX       , XXXXXXX       , KC_WH_D         , KC_WH_U         ,
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
-     KC_LCMD      , KC_LOPT       , KC_LCTL       , KC_LSFT       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN5       , KC_BTN1       , KC_BTN2         , KC_BTN3         ,
+     KC_LCMD      , KC_LOPT       , KC_LCTL       , KC_LSFT       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN4       , KC_BTN1       , KC_BTN2         , KC_BTN3         ,
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
-     XXXXXXX      , KC_ROPT       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , XXXXXXX       , XXXXXXX       , XXXXXXX         , XXXXXXX         ,
+     XXXXXXX      , KC_ROPT       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN5       , XXXXXXX       , XXXXXXX         , XXXXXXX         ,
   //|-------------+---------------+---------------+---------------+-------------------+-------------------|   |-----------------+-------------------+---------------+---------------+-----------------+-----------------|
      XXXXXXX      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           , _______           ,    XXXXXXX          , XXXXXXX           ,                                                   XXXXXXX
   //|-----------------------------------------------------------------------------------------------------|   |---------------------------------------------------------------------------------------------------------|
