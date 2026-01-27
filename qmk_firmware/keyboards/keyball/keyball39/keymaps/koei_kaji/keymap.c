@@ -31,11 +31,59 @@ enum layers {
 
 enum my_tapdance {
     V_ESC,
+    COMM_MSE,   // COMMダブルタップで L_MSE へ
+    TO_BASE, // ダブルタップで L_BSE へ
 };
+
+// カスタムタップダンス関数
+void dance_comm_mouse_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 1) {
+        register_code(KC_COMM);
+    } else if (state->count == 2) {
+        layer_invert(L_MSE);
+    }
+}
+
+void dance_comm_mouse_reset(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 1) {
+        unregister_code(KC_COMM);
+    }
+}
+
+void dance_to_base_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 2) {
+        layer_invert(L_MSE);
+    }
+}
+
+void dance_to_base_reset(tap_dance_state_t *state, void *user_data) {
+    // 何もしない
+}
 
 tap_dance_action_t tap_dance_actions[] = {
     [V_ESC] = ACTION_TAP_DANCE_DOUBLE(KC_V, KC_ESC),
+    [COMM_MSE] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_comm_mouse_finished, dance_comm_mouse_reset),
+    [TO_BASE] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_to_base_finished, dance_to_base_reset),
 };
+
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case TD(V_ESC):
+        case TD(COMM_MSE):
+        case TD(TO_BASE):
+            return 200;
+        default:
+            return TAPPING_TERM;
+    }
+}
+
+report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
+    if (!layer_state_is(L_MSE)) {
+        mouse_report.x = 0;
+        mouse_report.y = 0;
+    }
+    return mouse_report;
+}
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -45,7 +93,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
      LCMD_T(KC_A) , LOPT_T(KC_S)  , LCTL_T(KC_D)  , LSFT_T(KC_F)  , KC_G              ,                                           KC_H              , RSFT_T(KC_J)  , RCTL_T(KC_K)  , ROPT_T(KC_L)    , RCMD_T(KC_TAB)  ,
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
-     KC_Z         , ROPT_T(KC_X)  , KC_C          , TD(V_ESC)     , KC_B              ,                                           KC_N              , KC_M          , KC_COMM       , LOPT_T(KC_DOT)  , KC_SLSH         ,
+     KC_Z         , ROPT_T(KC_X)  , KC_C          , TD(V_ESC)     , KC_B              ,                                           KC_N              , KC_M          , TD(COMM_MSE)  , LOPT_T(KC_DOT)  , KC_SLSH         ,
   //|-------------+---------------+---------------+---------------+-------------------+-------------------|   |-----------------+-------------------+---------------+---------------+-----------------+-----------------|
      XXXXXXX      , XXXXXXX       , XXXXXXX       , MO(L_MDA)     , LT(L_NAV,KC_SPC)  , LT(L_MSE,KC_TAB)  ,    LT(L_SYM,KC_ENT) , LT(L_NUM,KC_BSPC) ,                                                   KC_DEL
   //|-----------------------------------------------------------------------------------------------------|   |---------------------------------------------------------------------------------------------------------|
@@ -65,11 +113,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [L_MSE] = LAYOUT_right_ball(
   //,---------------------------------------------------------------------------------|                                         |---------------------------------------------------------------------------------------|
-     QK_BOOT      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , XXXXXXX       , XXXXXXX       , KC_WH_D         , KC_WH_U         ,
+     QK_BOOT      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , XXXXXXX       , KC_WH_D       , KC_WH_U         , XXXXXXX         ,
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
-     KC_LCMD      , KC_LOPT       , KC_LCTL       , KC_LSFT       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN4       , KC_BTN1       , KC_BTN2         , KC_BTN3         ,
+     KC_LCMD      , KC_LOPT       , KC_LCTL       , KC_LSFT       , XXXXXXX           ,                                           KC_BTN4           , KC_BTN1       , KC_BTN2       , KC_BTN3         , XXXXXXX         ,
   //|-------------+---------------+---------------+---------------+-------------------|                                         |-------------------+---------------+---------------+-----------------+-----------------|
-     XXXXXXX      , KC_ROPT       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           XXXXXXX           , KC_BTN5       , XXXXXXX       , XXXXXXX         , XXXXXXX         ,
+     XXXXXXX      , KC_ROPT       , XXXXXXX       , XXXXXXX       , XXXXXXX           ,                                           KC_BTN5           , XXXXXXX       , TD(TO_BASE)   , XXXXXXX         , XXXXXXX         ,
   //|-------------+---------------+---------------+---------------+-------------------+-------------------|   |-----------------+-------------------+---------------+---------------+-----------------+-----------------|
      XXXXXXX      , XXXXXXX       , XXXXXXX       , XXXXXXX       , XXXXXXX           , _______           ,    XXXXXXX          , XXXXXXX           ,                                                   XXXXXXX
   //|-----------------------------------------------------------------------------------------------------|   |---------------------------------------------------------------------------------------------------------|
